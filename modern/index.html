@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="A modern web experience for Bhasha Quest skill practice with interactive MCQ, translate, and tile-order exercises."
+    />
+    <title>Bhasha Quest Modern | Adaptive Language Practice</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora"></div>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Legacy Repo Rebuilder</p>
+        <h1>Bhasha Quest — Modern Practice Surface</h1>
+        <p class="subtle">
+          Preserves original Bhasha Quest exercise behavior with a cleaner web UI.
+        </p>
+      </div>
+      <button id="openHelp" type="button" class="ghost-btn" aria-label="Open usage tips">
+        Usage Tips
+      </button>
+    </header>
+
+    <main class="layout">
+      <section class="card controls" aria-label="Practice controls">
+        <h2>Session Builder</h2>
+        <p class="subtle">Filter by language, skill set, and exercise type. Start now to run an adaptive session.</p>
+
+        <div class="grid-3">
+          <label class="field">
+            Language
+            <select id="languageFilter" aria-label="Language filter"></select>
+          </label>
+          <label class="field">
+            Skill
+            <select id="skillFilter" aria-label="Skill filter"></select>
+          </label>
+          <label class="field">
+            Exercise Type
+            <select id="typeFilter" aria-label="Exercise type">
+              <option value="All">All</option>
+              <option value="MCQ">MCQ</option>
+              <option value="Translate">Translate</option>
+              <option value="TileOrder">TileOrder</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            Session Mode
+            <select id="sessionMode" aria-label="Session mode">
+              <option value="adaptive">Adaptive by due date</option>
+              <option value="review">Review due only</option>
+              <option value="random">Randomized mix</option>
+            </select>
+          </label>
+          <label class="field">
+            Round size
+            <input id="sessionLimit" type="number" min="5" max="40" value="20" />
+          </label>
+        </div>
+
+        <div class="controls-actions">
+          <button id="startSession" type="button">Start Session</button>
+          <button id="pauseSession" type="button" class="ghost-btn">Pause</button>
+          <button id="exportJson" type="button" class="ghost-btn">Export Session JSON</button>
+        </div>
+
+        <div id="topline" class="topline" aria-live="polite"></div>
+      </section>
+
+      <section class="card exercise-area" aria-live="polite">
+        <div class="exercise-head">
+          <h2 id="exerciseTitle">Ready to practice</h2>
+          <p id="exercisePrompt" class="subtle">Choose filters and start a session.</p>
+        </div>
+        <div id="exerciseBody">
+          <p class="subtle">No exercise loaded yet.</p>
+        </div>
+        <div id="resultPill" class="result-pill" hidden></div>
+      </section>
+
+      <section class="card stats" aria-label="Live profile and stats">
+        <h2>Live Profile</h2>
+        <div class="stat-grid">
+          <div><span>Total XP</span><strong id="statXp">0</strong></div>
+          <div><span>Streak</span><strong id="statStreak">0</strong></div>
+          <div><span>Accuracy</span><strong id="statAccuracy">0%</strong></div>
+          <div><span>Attempts</span><strong id="statAttempts">0</strong></div>
+        </div>
+        <div class="meter">
+          <div id="accuracyMeter" class="meter-fill"></div>
+        </div>
+      </section>
+
+      <aside class="card skill-panel" aria-label="Skills and history">
+        <h2>Skill Map</h2>
+        <p class="subtle">Progress snapshot by exercise skill and language.</p>
+        <div id="skillCards" class="skill-list"></div>
+      </aside>
+
+      <aside class="card action-panel" aria-label="Recent attempts">
+        <h2>Session History</h2>
+        <ul id="historyList" class="history"></ul>
+      </aside>
+    </main>
+
+    <section class="card keyboard" aria-label="Helper and utilities">
+      <h2>Character Deck</h2>
+      <p class="subtle">
+        Quick copy helper for selected language characters (from original lesson character sets).
+      </p>
+      <div id="charBank" class="char-bank" role="list" aria-label="Character bank"></div>
+      <p id="copyNotice" class="subtle" aria-live="polite"></p>
+    </section>
+
+    <dialog id="helpDialog" aria-label="Usage tips">
+      <article>
+        <h2>How this mode maps to legacy behavior</h2>
+        <ul>
+          <li>Three legacy exercise types are preserved: MCQ, Translate, TileOrder.</li>
+          <li>Exercise definitions are loaded from the existing legacy JSON content feed.</li>
+          <li>Profile now tracks XP, streak, attempt history, and per-exercise due windows.</li>
+          <li>Session data is deterministic enough for repeatable testing and can be exported for QA.</li>
+        </ul>
+        <button id="closeHelp" type="button">Got it</button>
+      </article>
+    </dialog>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
